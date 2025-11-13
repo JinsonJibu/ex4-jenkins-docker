@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  jenkins:
+    image: jenkins/jenkins:lts
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+volumes:
+  jenkins_home:
+
+  #docker-compose up -d
+  #docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+  #http://localhost:8080
+  #On the Jenkins dashboard, go to Manage Jenkins > Plugins > Available plugins.
+  #In the search bar, type "HTML Publisher".
+  #Select the plugin and click "Install without restart"
+  #Go back to the dashboard and click "New Item".
+  #Enter the name: simple-html-site
+  #Select "Freestyle project"  and click OK.
+  #Scroll down to the "Build Steps" section.
+  #Click Add build step > "Execute shell".
+  #In the command box, paste this:
+  #mkdir site
+  #echo "<h1>Welcome to Jenkins Static Site</h1>" > site/index.html
+  #Scroll down to "Post-build Actions".
+  #Click Add post-build action > "Publish HTML reports".
+  #HTML directory to archive: site
+  #Index page(s): index.html
+  #Report title: Simple HTML Site
+  #Click Save.
+  #On the job's page, click "Build Now"  in the left-hand menu.
